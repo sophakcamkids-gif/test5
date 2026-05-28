@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ប្រព័ន្ធគ្រប់គ្រងភ្ញៀវមង្គលការ</title>
+    <!-- Google Fonts: Battambang -->
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #d81b60;
+            --primary-hover: #ad144b;
+            --secondary-color: #f48fb1;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --border-color: #e0e0e0;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ff9800;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Battambang', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        /* Dashboard Cards */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .card-icon {
+            font-size: 30px;
+            color: var(--secondary-color);
+            margin-right: 15px;
+        }
+
+        .card-info h3 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .card-info p {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Main Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Form Section */
+        .form-container, .table-container {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .form-container h2, .table-container h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        .btn-save { background-color: var(--primary-color); }
+        .btn-save:hover { background-color: var(--primary-hover); }
+        
+        .btn-clear { background-color: #757575; }
+        .btn-clear:hover { background-color: #616161; }
+
+        /* Table Section */
+        .search-box {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 10px 10px 35px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            color: #888;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        th {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            white-space: nowrap;
+        }
+
+        tr:hover {
+            background-color: #fdf0f4;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            color: white;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        .btn-edit { background-color: var(--warning); }
+        .btn-delete { background-color: var(--danger); }
+
+        .money-riel { color: #2e7d32; font-weight: bold; }
+        .money-usd { color: #1565c0; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1><i class="fa-solid fa-rings-wedding"></i> ប្រព័ន្ធគ្រប់គ្រងភ្ញៀវមង្គលការ</h1>
+
+    <!-- Dashboard Cards -->
+    <div class="dashboard">
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="card-info">
+                <h3>ចំនួនភ្ញៀវសរុប (ធៀប)</h3>
+                <p id="totalGuests">0</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-user-group"></i></div>
+            <div class="card-info">
+                <h3>ចំនួនអ្នកចូលរួមសរុប (នាក់)</h3>
+                <p id="totalPax">0</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+            <div class="card-info">
+                <h3>ប្រាក់ចងដៃសរុប (រៀល)</h3>
+                <p id="totalRiel">0 ៛</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+            <div class="card-info">
+                <h3>ប្រាក់ចងដៃសរុប (ដុល្លារ)</h3>
+                <p id="totalUSD">$0</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <!-- Form Section -->
+        <div class="form-container">
+            <h2 id="formTitle"><i class="fa-solid fa-user-plus"></i> ចុះឈ្មោះភ្ញៀវថ្មី</h2>
+            <form id="guestForm">
+                <input type="hidden" id="guestId">
+                
+                <div class="form-group">
+                    <label>ឈ្មោះភ្ញៀវ *</label>
+                    <input type="text" id="name" class="form-control" required placeholder="បញ្ចូលឈ្មោះភ្ញៀវ">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>លេខទូរស័ព្ទ</label>
+                        <input type="text" id="phone" class="form-control" placeholder="012 345 678">
+                    </div>
+                    <div class="form-group">
+                        <label>ចំនួនអ្នកចូលរួម</label>
+                        <input type="number" id="pax" class="form-control" min="1" value="1" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>អាសយដ្ឋាន</label>
+                    <input type="text" id="address" class="form-control" placeholder="ភូមិ/ឃុំ/ស្រុក/ខេត្ត">
+                </div>
+
+                <div class="form-group">
+                    <label>ប្រភេទទំនាក់ទំនង</label>
+                    <select id="relation" class="form-control">
+                        <option value="ខាងកូនកំលោះ">ខាងកូនកំលោះ</option>
+                        <option value="ខាងកូនក្រមុំ">ខាងកូនក្រមុំ</option>
+                        <option value="មិត្តភក្តិ">មិត្តភក្តិ</option>
+                        <option value="ញាតិមិត្ត">ញាតិមិត្ត</option>
+                        <option value="ភ្ញៀវកិត្តិយស">ភ្ញៀវកិត្តិយស</option>
+                        <option value="ផ្សេងៗ">ផ្សេងៗ</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ប្រាក់ចងដៃ (រៀល)</label>
+                        <input type="number" id="riel" class="form-control" placeholder="ឧ. 100000" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>ប្រាក់ចងដៃ (ដុល្លារ)</label>
+                        <input type="number" id="usd" class="form-control" placeholder="ឧ. 50" value="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>កំណត់សម្គាល់</label>
+                    <textarea id="note" class="form-control" rows="2" placeholder="ព័ត៌មានបន្ថែម..."></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-save" id="btnSave"><i class="fa-solid fa-floppy-disk"></i> រក្សាទុក</button>
+                    <button type="button" class="btn btn-clear" onclick="clearForm()"><i class="fa-solid fa-xmark"></i> ចាកចេញ/សម្អាត</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Table Section -->
+        <div class="table-container">
+            <h2><i class="fa-solid fa-list"></i> បញ្ជីឈ្មោះភ្ញៀវ</h2>
+            
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="ស្វែងរកតាមឈ្មោះ ឬលេខទូរស័ព្ទ..." onkeyup="searchGuests()">
+            </div>
+
+            <div class="table-responsive">
+                <table id="guestTable">
+                    <thead>
+                        <tr>
+                            <th>ល.រ</th>
+                            <th>ឈ្មោះ</th>
+                            <th>ទូរស័ព្ទ</th>
+                            <th>អ្នកចូលរួម</th>
+                            <th>ទំនាក់ទំនង</th>
+                            <th>ប្រាក់ (រៀល)</th>
+                            <th>ប្រាក់ (ដុល្លារ)</th>
+                            <th>សកម្មភាព</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Initialize data from LocalStorage
+    let guests = JSON.parse(localStorage.getItem('weddingGuests')) || [];
+
+    // DOM Elements
+    const form = document.getElementById('guestForm');
+    const tableBody = document.getElementById('tableBody');
+    const searchInput = document.getElementById('searchInput');
+
+    // Format Currency
+    const formatNumber = (num) => {
+        return new Intl.NumberFormat('en-US').format(num);
+    };
+
+    // Render Table
+    function renderTable(data = guests) {
+        tableBody.innerHTML = '';
+        data.forEach((guest, index) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${index + 1}</td>
+                <td><strong>${guest.name}</strong></td>
+                <td>${guest.phone || '-'}</td>
+                <td>${guest.pax} នាក់</td>
+                <td><span style="background:#eee; padding:3px 8px; border-radius:10px; font-size:12px;">${guest.relation}</span></td>
+                <td class="money-riel">${guest.riel > 0 ? formatNumber(guest.riel) + ' ៛' : '-'}</td>
+                <td class="money-usd">${guest.usd > 0 ? '$' + formatNumber(guest.usd) : '-'}</td>
+                <td>
+                    <button class="action-btn btn-edit" onclick="editGuest(${guest.id})"><i class="fa-solid fa-pen"></i></button>
+                    <button class="action-btn btn-delete" onclick="deleteGuest(${guest.id})"><i class="fa-solid fa-trash"></i></button>
+                </td>
+            `;
+            tableBody.appendChild(tr);
+        });
+        updateDashboard();
+    }
+
+    // Update Dashboard Cards
+    function updateDashboard() {
+        const totalGuests = guests.length;
+        const totalPax = guests.reduce((sum, guest) => sum + parseInt(guest.pax || 0), 0);
+        const totalRiel = guests.reduce((sum, guest) => sum + parseFloat(guest.riel || 0), 0);
+        const totalUSD = guests.reduce((sum, guest) => sum + parseFloat(guest.usd || 0), 0);
+
+        document.getElementById('totalGuests').innerText = formatNumber(totalGuests);
+        document.getElementById('totalPax').innerText = formatNumber(totalPax);
+        document.getElementById('totalRiel').innerText = formatNumber(totalRiel) + ' ៛';
+        document.getElementById('totalUSD').innerText = '$' + formatNumber(totalUSD);
+    }
+
+    // Save or Update Guest
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const id = document.getElementById('guestId').value;
+        const guestData = {
+            id: id ? parseInt(id) : Date.now(),
+            name: document.getElementById('name').value,
+            phone: document.getElementById('phone').value,
+            pax: document.getElementById('pax').value,
+            address: document.getElementById('address').value,
+            relation: document.getElementById('relation').value,
+            riel: document.getElementById('riel').value || 0,
+            usd: document.getElementById('usd').value || 0,
+            note: document.getElementById('note').value
+        };
+
+        if (id) {
+            // Update existing
+            const index = guests.findIndex(g => g.id === parseInt(id));
+            guests[index] = guestData;
+        } else {
+            // Add new
+            guests.push(guestData);
+        }
+
+        // Save to LocalStorage
+        localStorage.setItem('weddingGuests', JSON.stringify(guests));
+        
+        clearForm();
+        renderTable();
+    });
+
+    // Edit Guest
+    function editGuest(id) {
+        const guest = guests.find(g => g.id === id);
+        if (guest) {
+            document.getElementById('guestId').value = guest.id;
+            document.getElementById('name').value = guest.name;
+            document.getElementById('phone').value = guest.phone;
+            document.getElementById('pax').value = guest.pax;
+            document.getElementById('address').value = guest.address;
+            document.getElementById('relation').value = guest.relation;
+            document.getElementById('riel').value = guest.riel;
+            document.getElementById('usd').value = guest.usd;
+            document.getElementById('note').value = guest.note;
+
+            document.getElementById('formTitle').innerHTML = '<i class="fa-solid fa-pen-to-square"></i> កែប្រែទិន្នន័យភ្ញៀវ';
+            document.getElementById('btnSave').innerHTML = '<i class="fa-solid fa-check"></i> កែប្រែទិន្នន័យ';
+            document.getElementById('btnSave').style.backgroundColor = 'var(--warning)';
+            
+            // Scroll to top on mobile
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    // Delete Guest
+    function deleteGuest(id) {
+        if (confirm('តើអ្នកពិតជាចង់លុបទិន្នន័យភ្ញៀវនេះមែនទេ?')) {
+            guests = guests.filter(g => g.id !== id);
+            localStorage.setItem('weddingGuests', JSON.stringify(guests));
+            renderTable();
+        }
+    }
+
+    // Clear Form
+    function clearForm() {
+        form.reset();
+        document.getElementById('guestId').value = '';
+        document.getElementById('formTitle').innerHTML = '<i class="fa-solid fa-user-plus"></i> ចុះឈ្មោះភ្ញៀវថ្មី';
+        document.getElementById('btnSave').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> រក្សាទុក';
+        document.getElementById('btnSave').style.backgroundColor = 'var(--primary-color)';
+    }
+
+    // Search Guests
+    function searchGuests() {
+        const query = searchInput.value.toLowerCase();
+        const filteredGuests = guests.filter(guest => 
+            guest.name.toLowerCase().includes(query) || 
+            (guest.phone && guest.phone.includes(query))
+        );
+        renderTable(filteredGuests);
+    }
+
+    // Initial Render
+    renderTable();
+
+</script>
+</body>
+</html>
